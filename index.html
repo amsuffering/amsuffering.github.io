@@ -1,194 +1,265 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AMSF</title>
-  <meta name="description" content="Personal website of Arvind Murthy — software engineer.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arvind Murthy · Software Developer</title>
+  <meta name="description" content="I’m Arvind, a software developer in Southern California. I work on logistics software and tinker with programming languages and machine learning.">
   <meta name="author" content="Arvind Murthy">
-  <link rel="icon" type="image/svg+xml" href="terminal-box-svgrepo-com.svg">
+  <meta name="theme-color" content="#ffc0c9">
+  <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
+  <link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="prefetch" href="assets/images/night.webp" as="image">
+  <script>
+    try {
+      if (localStorage.getItem('coast') === 'night') document.documentElement.dataset.night = '';
+    } catch {}
+  </script>
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.335-1.756-1.335-1.756-1.08-.738.084-.723.084-.723 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.81 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.23-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.065 0 1.139-.925 2.065-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 14 14">
+      <path d="M3 1h10v10h-2V4.5L3.5 12H2v-1.5L9.5 3H3z"/>
+    </symbol>
+  </svg>
 
-  <div class="layout">
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header class="hero" id="home">
+    <div class="coast" aria-hidden="true">
+      <span class="glint"></span>
+      <span class="glint"></span>
+      <span class="glint"></span>
+      <span class="glint"></span>
+      <!-- Both themes use the same sunset image and coordinate system for the figure. -->
+      <svg viewBox="0 0 1774 887" width="100%" height="100%" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="evening-sky" gradientUnits="userSpaceOnUse" x1="0" y1="434" x2="0" y2="570">
+            <stop stop-color="#271c6d"/>
+            <stop offset=".39" stop-color="#392480"/>
+            <stop offset=".63" stop-color="#492a89"/>
+            <stop offset=".84" stop-color="#603ba0"/>
+            <stop offset="1" stop-color="#8240aa"/>
+          </linearGradient>
+          <filter id="haze" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation="2"/>
+          </filter>
+          <filter id="soft-edge" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation=".55"/>
+          </filter>
+          <linearGradient id="screen-light" x2="0" y2="1">
+            <stop stop-color="#396955"/>
+            <stop offset="1" stop-color="#112738"/>
+          </linearGradient>
+          <mask id="programmer" maskUnits="userSpaceOnUse" x="1250" y="440" width="245" height="265" fill="white">
+            <!-- Hair, glasses and neck -->
+            <path filter="url(#soft-edge)" fill-rule="evenodd" d="M1403 459Q1401 449 1411 451Q1405 452 1405 457L1416 453Q1424 446 1432 453
+              Q1441 447 1448 457Q1453 456 1456 462L1451 459C1456 469 1465 466 1458 459
+              Q1467 463 1458 469L1469 474L1467 475Q1476 482 1467 489Q1469 495 1474 494L1470 496
+              Q1476 502 1470 506L1474 505Q1471 510 1465 508Q1466 512 1471 511Q1470 514 1465 513
+              Q1468 518 1462 518L1467 526H1424L1418 517Q1405 524 1404 515L1401 506
+              Q1395 502 1399 498L1395 491L1393 489L1396 488Q1391 483 1393 474
+              Q1386 480 1389 485Q1383 480 1393 468Q1387 459 1396 458Q1390 461 1393 466
+              Q1395 459 1403 459Z M1463 475Q1466 479 1465 486Q1473 484 1463 475Z
+              M1467 497L1469 504Q1474 503 1467 497Z"/>
+            <!-- Hoodie, arms, laptop and legs -->
+            <path filter="url(#soft-edge)" d="M1428 519L1457 518L1475 523L1478 522Q1483 525 1480 533Q1487 540 1481 546
+              L1486 564Q1492 587 1483 594Q1489 616 1467 621L1375 625L1360 621L1358 629
+              L1341 643L1328 646L1324 655L1323 665H1312L1310 671L1315 679L1316 690L1310 696
+              H1297V694H1286V698H1268L1256 692V683L1260 680H1269L1284 670L1286 665L1295 664
+              L1297 658L1292 655V650L1295 644L1298 643L1318 589Q1322 578 1333 578
+              L1317 535Q1317 532 1321 532H1364L1377 567L1380 568Q1383 566 1387 569L1394 566Q1392 553 1400 548
+              Q1398 534 1412 530Q1414 524 1428 519Z"/>
+          </mask>
+          <filter id="moonlight" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="1250" y="440" width="245" height="265">
+            <feColorMatrix values=".69 .24 -.20 0 0
+                                   .02 1   -.21 0 0
+                                   0   .76  .43 0 .061
+                                   0   0    0   1 0"/>
+          </filter>
+        </defs>
+        <!-- Blend out the four birds painted into the night sky. -->
+        <g class="night-only" filter="url(#haze)">
+          <rect x="1215" y="292" width="42" height="24" fill="#1c1659"/>
+          <rect x="1176" y="329" width="42" height="24" fill="#1d165d"/>
+          <rect x="1343" y="407" width="32" height="22" fill="#251b69"/>
+          <rect x="1310" y="421" width="33" height="22" fill="#261c6d"/>
+        </g>
+        <!-- Sky behind the exposed edges of the original night silhouette. -->
+        <path class="night-only" fill="url(#evening-sky)" filter="url(#haze)"
+          d="M1375 474Q1381 433 1420 435Q1475 435 1475 508L1483 528L1424 559L1390 577H1370
+          L1361 536L1383 556L1385 561Q1392 538 1402 527L1386 501Z"/>
+        <image class="sunset" href="assets/images/sunset.webp" width="1774" height="887"/>
+        <path class="night-only" fill="url(#screen-light)" filter="url(#soft-edge)" style="mix-blend-mode:plus-lighter"
+          d="M1324 536H1362L1374 568L1365 562L1356 565L1352 572H1337Z"/>
+      </svg>
+    </div>
 
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <a class="site-name" href="#">Arvind Murthy</a>
-        <p class="site-tagline">Software Developer</p>
-      </div>
-      <nav>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-        </ul>
+    <div class="wrap masthead">
+      <a href="#home" class="brand" aria-label="Arvind Murthy, home">
+        <img src="assets/cat.svg" width="52" height="46" alt="">
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
       </nav>
-      <div class="sidebar-footer">
-        <a href="mailto:amurthy729@gmail.com" aria-label="Email">
-          <svg width="32" height="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <div class="controls" hidden>
+        <button type="button" id="music" aria-label="Background music" aria-pressed="false" title="Play music">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 8h5V6h2V4h2V2h2v20h-2v-2H9v-2H7v-2H2z"/>
+            <path class="muted" d="M15 9h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/>
+            <path class="playing" d="M15 8h2v2h-2zm2 2h2v4h-2zm-2 4h2v2h-2zm3-9h2v2h-2zm2 2h2v2h-2zm2 2h2v6h-2zm-2 6h2v2h-2zm-2 2h2v2h-2z"/>
+          </svg>
+        </button>
+        <button type="button" id="night" aria-label="Night mode" aria-pressed="false" title="Switch to night mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="day-only" d="M9 2h5v2h-2v5h2v3h3v2h5v2h-1v2h-2v2h-3v2H8v-2H5v-2H3v-3H2V9h2V6h2V4h3zm8 1h2v2h2v2h-2v2h-2V7h-2V5h2z"/>
+            <path class="night-only" d="M11 0h2v4h-2zm0 20h2v4h-2zM0 11h4v2H0zm20 0h4v2h-4zM3 3h3v3H3zm15 0h3v3h-3zM3 18h3v3H3zm15 0h3v3h-3zM9 6h6v2h3v8h-3v2H9v-2H6V8h3z"/>
+          </svg>
+        </button>
+        <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 4h20v2.5H2zm0 7h20v2.5H2zm0 7h20v2.5H2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap intro">
+      <p class="greeting">Hi, I’m <img src="assets/wave.svg" width="35" height="34" alt=""></p>
+      <h1>Arvind Murthy</h1>
+      <p class="tagline">Software developer based in <span>Southern California.</span></p>
+      <div class="actions">
+        <a class="primary" href="#projects">
+          View projects
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 1h2v12h2v-2h2V9h2v3h-2v2h-2v2h-2v2H8v-2H6v-2H4v-2H2V9h2v2h2v2h2z"/></svg>
         </a>
-        <a href="https://github.com/amsuffering" target="_blank" aria-label="GitHub">
-          <svg width="32" height="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        <a class="social" href="https://github.com/amsuffering" aria-label="GitHub" title="GitHub">
+          <svg aria-hidden="true"><use href="#github"/></svg>
         </a>
-        <a href="https://www.linkedin.com/in/amurthy1111/" target="_blank" aria-label="LinkedIn">
-          <svg width="32" height="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <a class="social" href="https://www.linkedin.com/in/amurthy1111/" aria-label="LinkedIn" title="LinkedIn">
+          <svg aria-hidden="true"><use href="#linkedin"/></svg>
+        </a>
+        <a class="social" href="mailto:amurthy729@gmail.com" aria-label="Email Arvind" title="Email Arvind">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <rect x="1.5" y="4.5" width="21" height="15" rx="2"/><path d="m2 6 10 7 10-7"/>
+          </svg>
         </a>
       </div>
-    </aside>
+    </div>
+  </header>
 
-    <main>
+  <main class="wrap">
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">
+        <svg viewBox="0 0 20 17" aria-hidden="true">
+          <path fill="#ee885d" d="M0 1h1V0h7v1h1v1h9v1h1v12H1v-1H0z"/>
+          <path fill="#fff0c4" d="M2 4h15v6H2z"/>
+          <path fill="#ffcc76" d="M0 6h1V5h18v1h1v10h-1v1H1v-1H0z"/>
+          <path fill="#ffedab" d="M1 6h18v1H1z"/>
+          <path fill="#f6a062" d="M1 15h18v1H1z"/>
+        </svg>
+        Projects
+      </h2>
+      <div class="work">
+        <article>
+          <a href="https://github.com/amsuffering/compiler" aria-label="Lox parser on GitHub">
+            <img class="day-only" src="assets/images/parser.webp" width="396" height="180" loading="lazy" alt="">
+            <img class="night-only" src="assets/images/parser-night.webp" width="396" height="180" loading="lazy" alt="">
+            <h3>Lox parser <svg aria-hidden="true"><use href="#external"/></svg></h3>
+          </a>
+          <p>I wrote a scanner and parser in C++ to learn how interpreters work. They turn Lox expressions like <code>1 + 2 * 3</code> into syntax trees.</p>
+        </article>
+        <article>
+          <a href="https://github.com/amsuffering/academic-rag" aria-label="Academic RAG on GitHub">
+            <img class="day-only" src="assets/images/research.webp" width="396" height="180" loading="lazy" alt="">
+            <img class="night-only" src="assets/images/research-night.webp" width="396" height="180" loading="lazy" alt="">
+            <h3>Academic RAG <svg aria-hidden="true"><use href="#external"/></svg></h3>
+          </a>
+          <p>A Python experiment that searches a small collection of arXiv abstracts. It gives a local model the five closest matches and asks it to answer with citations.</p>
+        </article>
+      </div>
+    </section>
 
-      <!-- ABOUT -->
-      <section id="about">
-        <p class="section-label">About</p>
-        <h2 class="section-title">Who I Am</h2>
-        <div class="about-body">
-          <p>CS graduate from Texas A&M (Dec 2024), currently working as a Junior Software Developer at Airlift USA in Westlake Village, CA. I build full-stack applications and AI-powered automation tools — Angular frontends, Go backends, and LLM-driven pipelines.</p>
-          <p>My background spans web development, machine learning, and systems programming. I'm drawn to problems at the intersection of software engineering and automation.</p>
-          <p>AI-assisted development is increasingly becoming a part of my core workflow. Tools like Claude Code help me in everything from writing and reviewing code to familiarizing myself with unfamiliar code bases.</p>
-          <p>Outside of programming, my hobbies include playing the piano, reading nonfiction, and hanging out with friends while eating good food.</p>
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">
+        <svg viewBox="0 0 20 18" aria-hidden="true">
+          <path fill="#ffc886" fill-rule="evenodd" d="M6 1h1V0h6v1h1v4H6zm2 1v2h4V2z"/>
+          <path fill="#b26064" d="M0 5h1V4h18v1h1v11h-1v1H1v-1H0z"/>
+          <path fill="#f69a71" d="M0 5h1V4h18v1h1v5H0z"/>
+          <path fill="#884559" d="M0 10h20v2H0z"/>
+          <path fill="#ffdf87" d="M8 9h4v4H8z"/>
+        </svg>
+        Experience
+      </h2>
+      <div class="entry">
+        <div>
+          <h3>Airlift USA</h3>
+          <p>Westlake Village, CA</p>
         </div>
-        <div class="skills">
-          <span class="skill-tag">Go</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">TypeScript</span>
-          <span class="skill-tag">Angular</span>
-          <span class="skill-tag">React</span>
-          <span class="skill-tag">PostgreSQL</span>
-          <span class="skill-tag">MySQL</span>
-          <span class="skill-tag">LLM Integration</span>
-          <span class="skill-tag">C++</span>
-          <span class="skill-tag">Java Spring Boot</span>
-          <span class="skill-tag">Linux</span>
+        <div>
+          <h4>Junior Software Developer</h4>
+          <p>I build Angular interfaces and Go APIs for a logistics platform. I’ve worked on features that sort incoming email and extract data from invoices. I also use agentic AI tools to automate repetitive steps in our workflows.</p>
         </div>
-      </section>
-
-      <!-- EXPERIENCE -->
-      <section id="experience">
-        <p class="section-label">Experience</p>
-        <h2 class="section-title">Work & Education</h2>
-        <div class="exp-list">
-          <div class="exp-item">
-            <p class="exp-date">January 2025 – Present</p>
-            <p class="exp-title">Junior Software Developer</p>
-            <p class="exp-company">Airlift USA — Westlake Village, CA</p>
-            <p class="exp-desc">Building modular Angular UI components and Go RESTful APIs for the company's logistics platform. Architected an LLM-powered pipeline for email categorization and integrated Google Document AI to automate invoice data extraction.</p>
-          </div>
-          <div class="exp-item">
-            <p class="exp-date">Dec 2024</p>
-            <p class="exp-title">B.S. Computer Science</p>
-            <p class="exp-company">Texas A&M University — College Station, TX</p>
-            <p class="exp-desc">Coursework in data structures, algorithms, machine learning, and network security.</p>
-          </div>
+        <p class="date"><time datetime="2025-01">Jan 2025</time> – Present</p>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Texas A&amp;M University</h3>
+          <p>College Station, TX</p>
         </div>
-      </section>
+        <h4>B.S. in Computer Science</h4>
+        <p class="date"><time datetime="2024-12">Dec 2024</time></p>
+      </div>
+    </section>
 
-      <!-- PROJECTS -->
-      <section id="projects">
-        <p class="section-label">Projects</p>
-        <h2 class="section-title">Stuff I made</h2>
-        <div class="projects-group">
-          <p class="projects-group-label">Personal</p>
-          <div class="projects-list">
-            <div class="project-card">
-              <p class="project-name">This Website</p>
-              <p class="project-desc">Personal site built from scratch — plain HTML, CSS, and a small amount of JS. No frameworks.</p>
-              <div class="project-stack">
-                <span class="stack-tag">HTML</span>
-                <span class="stack-tag">CSS</span>
-                <span class="stack-tag">JavaScript</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/amsuffering/amsuffering.github.io" target="_blank" class="project-link">GitHub →</a>
-              </div>
-            </div>
-            <div class="project-card">
-              <p class="project-name">Compiler <span class="project-wip">in progress</span></p>
-              <p class="project-desc">A compiler being built in C++.</p>
-              <div class="project-stack">
-                <span class="stack-tag">C++</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/amsuffering/compiler" target="_blank" class="project-link">GitHub →</a>
-              </div>
-            </div>
-          </div>
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">
+        <svg viewBox="0 0 18 16" aria-hidden="true">
+          <path fill="#f47788" d="M0 2h2V0h5v2h1v1h2V2h1V0h5v2h2v6h-2v2h-2v2h-2v2h-2v2H8v-2H6v-2H4v-2H2V8H0z"/>
+          <path fill="#ac4769" d="M16 4h2v4h-2v2h-2v2h-2v2h-2v2H8v-3h2v-2h2V9h2V7h2z"/>
+          <path fill="#ffc0ab" d="M2 3h1V2h3v2H4v2H2z"/>
+        </svg>
+        About me
+      </h2>
+      <div class="about-content">
+        <div>
+          <p>I spend a lot of time at two keyboards. I write Go and TypeScript on one and play piano on the other.</p>
+          <p>Away from both, I like reading nonfiction and going out for good food with friends.</p>
         </div>
-        <div class="projects-group">
-          <p class="projects-group-label">Academic</p>
-          <div class="projects-list">
-            <div class="project-card">
-              <p class="project-name">Senior Capstone Project — Soccer Field Scheduler</p>
-              <p class="project-desc">Full-stack web app that optimizes game scheduling for athletic facilities with limited field availability.</p>
-              <div class="project-stack">
-                <span class="stack-tag">React</span>
-                <span class="stack-tag">Java Spring Boot</span>
-                <span class="stack-tag">PostgreSQL</span>
-              </div>
-            </div>
-            <div class="project-card">
-              <p class="project-name">Machine Learning — Medical Image Classification</p>
-              <p class="project-desc">Deep learning model trained to classify imbalanced medical imaging datasets. Applied data augmentation and k-fold validation to improve generalization and achieve high AUC scores.</p>
-              <div class="project-stack">
-                <span class="stack-tag">Python</span>
-                <span class="stack-tag">Scikit-Learn</span>
-                <span class="stack-tag">NumPy</span>
-              </div>
-            </div>
-          </div>
+        <div class="piano" role="group" aria-label="Playable piano" hidden>
+          <button type="button" aria-label="C"></button>
+          <button type="button" aria-label="C sharp" class="sharp"></button>
+          <button type="button" aria-label="D"></button>
+          <button type="button" aria-label="D sharp" class="sharp"></button>
+          <button type="button" aria-label="E"></button>
+          <button type="button" aria-label="F"></button>
+          <button type="button" aria-label="F sharp" class="sharp"></button>
+          <button type="button" aria-label="G"></button>
+          <button type="button" aria-label="G sharp" class="sharp"></button>
+          <button type="button" aria-label="A"></button>
+          <button type="button" aria-label="A sharp" class="sharp"></button>
+          <button type="button" aria-label="B"></button>
+          <button type="button" aria-label="High C"></button>
         </div>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <footer>
-        <div class="footer-links">
-          <a href="mailto:amurthy729@gmail.com">amurthy729@gmail.com</a>
-          <a href="https://github.com/amsuffering" target="_blank">GitHub</a>
-          <a href="https://www.linkedin.com/in/amurthy1111/" target="_blank">LinkedIn</a>
-        </div>
-        <p>Made by an AI probably</p>
-      </footer>
-
-    </main>
-  </div>
-
-  <script>
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.sidebar nav a');
-    let clickLock = false;
-
-    function setActive(id) {
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-      });
-    }
-
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        setActive(link.getAttribute('href').slice(1));
-        clickLock = true;
-        setTimeout(() => { clickLock = false; }, 800);
-      });
-    });
-
-    function updateActive() {
-      if (clickLock) return;
-      if (window.scrollY + window.innerHeight >= document.body.scrollHeight - 50) {
-        setActive(sections[sections.length - 1].id);
-        return;
-      }
-      const trigger = window.scrollY + window.innerHeight * 0.25;
-      let current = sections[0].id;
-      sections.forEach(section => {
-        if (section.offsetTop <= trigger) current = section.id;
-      });
-      setActive(current);
-    }
-
-    window.addEventListener('scroll', updateActive, { passive: true });
-    updateActive();
-  </script>
-
+  <footer class="wrap">
+    <a href="mailto:amurthy729@gmail.com">amurthy729@gmail.com</a>
+    <a href="https://github.com/amsuffering">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="https://www.linkedin.com/in/amurthy1111/">LinkedIn <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a class="top" href="#home">Back to top <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 1h2v2h2v2h2v2h2v3h-2V8h-2V6h-2v11H8V6H6v2H4v2H2V7h2V5h2V3h2z"/></svg></a>
+  </footer>
 </body>
 </html>
