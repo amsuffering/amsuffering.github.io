@@ -19,6 +19,7 @@
   --text: #514259;
   --accent: #a23b48;
   --line: #e6cbc1;
+  --panel: #ffe6d3;
   --sky: #ffc0c9;
   --horizon: #fba8c2;
   --shore: #161428;
@@ -34,6 +35,7 @@
   --text: #cbc7e2;
   --accent: #ffb18a;
   --line: #383653;
+  --panel: #1c1a45;
   --sky: #100e2e;
   --horizon: #15123b;
   --shore: var(--ground);
@@ -341,6 +343,101 @@ h3 + p, h4 + p, .work p { margin-top: .6rem; }
 
 .entry { grid-template-columns: 1fr 1.65fr auto; }
 
+/* Project demos. The rows are shared so both panels start and end together. */
+.work { row-gap: 0; }
+.work article { display: grid; min-width: 0; grid-row: span 3; grid-template-rows: subgrid; align-self: stretch; }
+.demo {
+  min-width: 0;
+  margin-top: 1.6rem;
+  padding: 1.4rem 1.5rem 1.5rem;
+  background: var(--panel);
+  clip-path: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%,
+    8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+}
+
+#lox { display: flex; flex-direction: column; }
+.demo label, .demo > p:first-child { display: block; margin: 0 0 .7rem; color: var(--ink); font-weight: 600; line-height: 1.4; }
+
+/* Each token drops straight down from its place in the source to its depth in the tree. */
+.bench, .demo output, .examples, .demo li span { font-family: ui-monospace, Consolas, Menlo, monospace; }
+.bench {
+  flex: 1;
+  overflow-x: auto;
+  min-height: 11.5em;
+  padding-bottom: 1rem;
+  font-size: clamp(1.2rem, 1.75vw, 1.6rem);
+}
+
+.bench input {
+  display: block;
+  min-width: 100%;
+  padding: .5em .75em .6em;
+  font: inherit;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--ground);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 -4px var(--line);
+}
+
+.bench input:focus-visible { outline: 0; box-shadow: inset 0 -4px var(--accent); }
+.tree { position: relative; margin: .5em .75em 0; }
+.tree svg { width: 100%; height: 100%; overflow: visible; }
+.tree path { stroke: var(--text); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.tree span, .examples button {
+  clip-path: polygon(
+    0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+}
+
+.tree span {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 0 .5em;
+  font-size: .8em;
+  line-height: 1.75;
+  white-space: pre;
+  color: var(--on-ink);
+  background: var(--ink);
+}
+
+.tree .operator { background: var(--accent); }
+.demo output { display: block; min-height: 3.2em; line-height: 1.6; color: var(--ink); font-size: .95rem; overflow-wrap: anywhere; white-space: pre-line; }
+.examples { display: flex; flex-wrap: wrap; gap: .5rem; }
+.examples button { padding: .7em .9em; font-size: .85rem; line-height: 1.4; color: var(--ink); background: var(--ground); }
+.examples button:hover { color: var(--on-ink); background: var(--ink); }
+.examples button:focus-visible { outline-offset: -5px; }
+
+.demo summary { display: flex; gap: .6rem; padding-block: .65rem; color: var(--ink); font-weight: 600; line-height: 1.4; cursor: pointer; list-style: none; }
+.demo summary::-webkit-details-marker { display: none; }
+.demo summary:hover { color: var(--accent); }
+.demo summary:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+.demo summary::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: .25em;
+  background: var(--accent);
+  clip-path: polygon(3px 0, 5px 0, 5px 2px, 7px 2px, 7px 4px, 9px 4px, 9px 6px, 11px 6px, 11px 8px, 9px 8px, 9px 10px, 7px 10px, 7px 12px, 5px 12px, 5px 14px, 3px 14px);
+}
+
+.demo [open] summary::before { rotate: 90deg; }
+.demo ol { margin: .2rem 0 0; padding: 0; list-style: none; font-size: .9rem; line-height: 1.45; }
+.demo li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; padding-block: .3rem; }
+.demo li span { color: var(--accent); }
+.demo li a:hover { color: var(--accent); text-decoration: underline; }
+.demo blockquote { margin: .8rem 0; padding: .9rem 1rem; color: var(--ink); background: var(--ground); font-size: .95rem; line-height: 1.55; }
+.demo .note { margin-top: .6rem; font-size: .9rem; }
+
 .entry + .entry { margin-top: 3rem; }
 .entry h3 { font-size: 1.09em; }
 .entry .date { color: var(--accent); min-width: 9.5em; text-align: right; }
@@ -449,6 +546,8 @@ footer a:first-child:hover { text-decoration: underline; }
   .actions { gap: .22rem; }
   .primary { gap: .65rem; padding: .95em 1em; margin-right: .4rem; }
   .work, .about-content { grid-template-columns: 1fr; gap: 2.3rem; }
+  .work article { display: block; }
+  .demo { padding-inline: 1.1rem; }
   .work img { margin-bottom: 1rem; }
   .entry { grid-template-columns: auto; gap: .45rem; }
   .entry > :nth-child(2) { grid-row: auto; }

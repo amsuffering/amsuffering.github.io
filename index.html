@@ -17,6 +17,7 @@
       if (localStorage.getItem('coast') === 'night') document.documentElement.dataset.night = '';
     } catch {}
   </script>
+  <script src="lox.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -178,6 +179,19 @@
             <h3>Lox parser <svg aria-hidden="true"><use href="#external"/></svg></h3>
           </a>
           <p>I wrote a scanner and parser in C++ to learn how interpreters work. They turn Lox expressions like <code>1 + 2 * 3</code> into syntax trees.</p>
+          <div class="demo" id="lox" hidden>
+            <label for="source">Type an expression</label>
+            <div class="bench">
+              <input id="source" value="1 + 2 * 3" maxlength="60" spellcheck="false" autocomplete="off" autocapitalize="off">
+              <div class="tree" aria-hidden="true"></div>
+            </div>
+            <output for="source"></output>
+            <div class="examples" role="group" aria-label="Examples">
+              <button type="button">(1 + 2) * 3</button>
+              <button type="button">-4 &lt; 8 == !false</button>
+              <button type="button">1 + * 2</button>
+            </div>
+          </div>
         </article>
         <article>
           <a href="https://github.com/amsuffering/academic-rag" aria-label="Academic RAG on GitHub">
@@ -186,6 +200,32 @@
             <h3>Academic RAG <svg aria-hidden="true"><use href="#external"/></svg></h3>
           </a>
           <p>A Python experiment that searches a small collection of arXiv abstracts. It gives a local model the five closest matches and asks it to answer with citations.</p>
+          <div class="demo">
+            <p>Pick a question</p>
+            <details name="question" open>
+              <summary>Do a language model’s explanations match what it believes?</summary>
+              <ol>
+                <li><span>0.186</span> <a href="https://arxiv.org/abs/2606.28615v1">What LLMs explain is not what they believe: Evaluating explanation sufficiency under models’ own input beliefs</a></li>
+                <li><span>0.240</span> <a href="https://arxiv.org/abs/2606.29346v1">Reliability, Faithfulness, and the Limits of Post-hoc Explanations of Opaque Scientific Models</a></li>
+                <li><span>0.244</span> <a href="https://arxiv.org/abs/2606.32008v1">Surrogate Fidelity: When Can Open LLMs Explain Closed Ones?</a></li>
+                <li><span>0.255</span> <a href="https://arxiv.org/abs/2606.32038v1">Introspective Coupling: Self-Explanation Training Tracks Behavioral Change Despite Fixed Supervision</a></li>
+                <li><span>0.282</span> <a href="https://arxiv.org/abs/2606.29034v1">The strength of clinical evidence is recoverable from language model representations but not from their stated grades</a></li>
+              </ol>
+              <blockquote>According to [arXiv:2606.28615v1], “we find LLM explanations are generally insufficient and weakly correlated with model size, accuracy, or output entropy.”</blockquote>
+            </details>
+            <details name="question">
+              <summary>Can language models learn to play music?</summary>
+              <ol>
+                <li><span>0.357</span> <a href="https://arxiv.org/abs/2606.29158v1">On the Nonlinearity of Learning Rate Scaling for LLM Training</a></li>
+                <li><span>0.358</span> <a href="https://arxiv.org/abs/2606.31991v1">Amplifying Membership Signal Through Chained Regeneration</a></li>
+                <li><span>0.365</span> <a href="https://arxiv.org/abs/2606.31552v1">Improving multichannel speech enhancement through accurate room-acoustic simulations</a></li>
+                <li><span>0.370</span> <a href="https://arxiv.org/abs/2606.30700v1">BEST-RQ-2: Contextualize-Then-Predict, a Two-Step Approach for Self-Supervised Audio Representations</a></li>
+                <li><span>0.372</span> <a href="https://arxiv.org/abs/2606.14662v1">Beyond task performance: Decoding bioacoustic embeddings with speech features</a></li>
+              </ol>
+              <blockquote>I must admit that the abstracts do not provide enough information to answer the question.</blockquote>
+            </details>
+            <p class="note">Excerpts from two recorded runs. A lower number is a closer match.</p>
+          </div>
         </article>
       </div>
     </section>

@@ -139,3 +139,51 @@ function setupAudio() {
     if (document.hidden && accompaniment) toggleMusic();
   });
 }
+
+const lox = document.querySelector('#lox');
+const source = lox.querySelector('input');
+const treeView = lox.querySelector('.tree');
+
+function showTree() {
+  const { tree, errors } = parseLox(source.value);
+  const nodes = [];
+
+  (function place(node, depth, parent) {
+    if (!node) return;
+    const { start, lexeme } = node.token;
+    const placed = {
+      text: node.label === 'group' ? '( )' : lexeme,
+      operator: node.children.length > 0,
+      x: start + lexeme.length / 2,
+      y: depth + .5,
+      parent
+    };
+    nodes.push(placed);
+    node.children.forEach(child => place(child, depth + 1, placed));
+  })(tree, 0);
+
+  const width = Math.max(1, source.value.length);
+  const height = Math.max(1, ...nodes.map(node => node.y + .5));
+  const lines = nodes.filter(node => node.parent).map(({ x, y, parent }) => `M${parent.x} ${parent.y}V${y - .5}H${x}V${y}`);
+  treeView.style.width = `${width}ch`;
+  treeView.style.height = `${height * 2.3}em`;
+  treeView.innerHTML = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" fill="none" shape-rendering="crispEdges"><path d="${lines.join('')}"/></svg>`;
+  nodes.forEach(node => {
+    const label = document.createElement('span');
+    label.textContent = node.text;
+    label.classList.toggle('operator', node.operator);
+    label.style.left = `${node.x / width * 100}%`;
+    label.style.top = `${node.y / height * 100}%`;
+    treeView.append(label);
+  });
+  source.style.width = `calc(${width + 1}ch + 1.5em)`;
+  lox.querySelector('output').textContent = tree ? printLox(tree) : errors.join('\n');
+}
+
+source.addEventListener('input', showTree);
+lox.querySelectorAll('.examples button').forEach(button => button.addEventListener('click', () => {
+  source.value = button.textContent;
+  showTree();
+}));
+showTree();
+lox.hidden = false;
