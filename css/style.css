@@ -472,7 +472,7 @@ h3 + p, h4 + p, .work p { margin-top: .6rem; }
 .entry .date { color: var(--accent); min-width: 9.5em; text-align: right; }
 .entry div:first-child p, .date { font-size: .92em; }
 .about-content { grid-template-columns: 1.4fr 1fr; align-items: center; }
-.about-content p + p { margin-top: .85em; }
+.entry p + p, .about-content p + p { margin-top: .85em; }
 
 .piano {
   --case: #9d5350;

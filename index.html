@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arvind Murthy · Software Developer</title>
-  <meta name="description" content="I’m Arvind, a software developer in Southern California. I work on logistics software and tinker with programming languages and machine learning.">
+  <meta name="description" content="I’m Arvind Murthy, a software developer in Southern California. I build logistics software with Go and Angular. For fun, I explore machine learning and programming languages.">
   <meta name="author" content="Arvind Murthy">
   <meta name="theme-color" content="#ffc0c9">
   <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
@@ -138,7 +138,7 @@
     <div class="wrap intro">
       <p class="greeting">Hi, I’m <img src="assets/wave.svg" width="35" height="34" alt=""></p>
       <h1>Arvind Murthy</h1>
-      <p class="tagline">Software developer based in <span>Southern California.</span></p>
+      <p class="tagline">I build logistics software in <span>Southern California.</span></p>
       <div class="actions">
         <a class="primary" href="#projects">
           View projects
@@ -179,12 +179,12 @@
             <h3>League draft analysis <svg aria-hidden="true"><use href="#external"/></svg></h3>
           </a>
           <div>
-            <p>If you know who’s playing, do their champion picks help you predict who wins? In one test on pro League of Legends games, the model got 67.0% right with player ratings and 67.9% with the draft included.</p>
-            <p>The tool also suggests picks and bans. I chose what to test and judged the suggestions. AI agents wrote nearly all the code and ran the experiments.</p>
+            <p>How much does the draft matter in pro League of Legends? In an early test, the model predicted 67.0% of winners using player ratings, side and who picked first. Adding champion picks nudged that to 67.9%.</p>
+            <p>I wanted to explore machine learning through a game I know well. I chose what to test and judged the tool’s suggestions for picks and bans. AI agents wrote nearly all the code and ran the experiments.</p>
           </div>
           <div class="demo" hidden>
             <p id="draft-prompt">Make your last pick</p>
-            <p>The other team picks after you. Can you stay above 50% against either reply?</p>
+            <p>Each team has one pick left. Which champion keeps your chances above 50% against both replies?</p>
             <div class="examples" role="group" aria-labelledby="draft-prompt">
               <button type="button" data-odds="61 43">Tristana</button>
               <button type="button" data-odds="52 54">Ezreal</button>
@@ -200,7 +200,7 @@
               </tbody>
             </table>
             <p role="status"></p>
-            <p class="note">These odds are made up. Minimax compares each champion’s worst matchup and picks the best of those.</p>
+            <p class="note">These odds are made up. Minimax assumes the other team will make its best move. That’s why the lower of the two numbers matters.</p>
           </div>
         </article>
         <article>
@@ -209,9 +209,9 @@
             <img class="night-only" src="assets/images/parser-night.webp" width="396" height="180" loading="lazy" alt="">
             <h3>Lox parser <svg aria-hidden="true"><use href="#external"/></svg></h3>
           </a>
-          <p>I wrote a scanner and parser in C++ to learn how interpreters work. They turn Lox expressions like <code>1 + 2 * 3</code> into syntax trees.</p>
+          <p>I wrote a scanner and parser in C++ to learn how interpreters read code. In <code>1 + 2 * 3</code>, the parser groups <code>2 * 3</code> together. Put parentheses around <code>1 + 2</code> and watch the syntax tree change.</p>
           <div class="demo" id="lox" hidden>
-            <label for="source">Type an expression</label>
+            <label for="source">Edit the expression or try an example</label>
             <div class="bench">
               <input id="source" value="1 + 2 * 3" maxlength="60" spellcheck="false" autocomplete="off" autocapitalize="off">
               <div class="tree" aria-hidden="true"></div>
@@ -230,9 +230,9 @@
             <img class="night-only" src="assets/images/research-night.webp" width="396" height="180" loading="lazy" alt="">
             <h3>Academic RAG <svg aria-hidden="true"><use href="#external"/></svg></h3>
           </a>
-          <p>A Python experiment that searches a small collection of arXiv abstracts. It gives a local model the five closest matches and asks it to answer with citations.</p>
+          <p>Does the paper actually say what the model claims? I wrote a Python tool that searches 510 arXiv abstracts and asks a local model to answer from the five closest matches, citing its sources.</p>
           <div class="demo">
-            <p>Pick a question</p>
+            <p>Pick a question to see the sources and answer</p>
             <details name="question" open>
               <summary>Do a language model’s explanations match what it believes?</summary>
               <ol>
@@ -255,7 +255,7 @@
               </ol>
               <blockquote>I must admit that the abstracts do not provide enough information to answer the question.</blockquote>
             </details>
-            <p class="note">Excerpts from two recorded runs. A lower number is a closer match.</p>
+            <p class="note">These are excerpts from two recorded runs. Lower scores mean a closer match to the question.</p>
           </div>
         </article>
       </div>
@@ -279,7 +279,8 @@
         </div>
         <div>
           <h4>Junior Software Developer</h4>
-          <p>I build Angular interfaces and Go APIs for a logistics platform. I’ve worked on features that sort incoming email and extract data from invoices. I also use agentic AI tools to automate repetitive steps in our workflows.</p>
+          <p>I built an Angular inbox for reviewing freight invoices and a Go service that matches them to shipments.</p>
+          <p>Our email importer used to look for unread mail. If someone opened an invoice email during an outage, the importer could miss it. I changed it to remember where it left off in each mailbox.</p>
         </div>
         <p class="date"><time datetime="2025-01">Jan 2025</time> – Present</p>
       </div>

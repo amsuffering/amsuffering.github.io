@@ -202,8 +202,8 @@ function showReplies(pick) {
     row.querySelector('span').textContent = odds[i] + '%';
   });
   draft.querySelector('[role="status"]').textContent = worst > 50
-    ? `Yes! Even against ${counter}, your team still has a ${worst}% chance to win.`
-    : `They can pick ${counter} and cut your chances to ${worst}%.`;
+    ? `Even their best reply, ${counter}, leaves you with a ${worst}% chance to win.`
+    : `If they pick ${counter}, your chance of winning drops to ${worst}%.`;
 }
 
 picks.forEach(pick => pick.addEventListener('click', () => showReplies(pick)));
