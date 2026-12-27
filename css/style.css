@@ -343,7 +343,7 @@ h3 + p, h4 + p, .work p { margin-top: .6rem; }
 
 .entry { grid-template-columns: 1fr 1.65fr auto; }
 
-/* Project demos. The rows are shared so both panels start and end together. */
+/* Project demos. The rows are shared so adjacent panels line up. */
 .work { row-gap: 0; }
 .work article { display: grid; min-width: 0; grid-row: span 3; grid-template-rows: subgrid; align-self: stretch; }
 .demo {
@@ -415,6 +415,35 @@ h3 + p, h4 + p, .work p { margin-top: .6rem; }
 .examples button { padding: .7em .9em; font-size: .85rem; line-height: 1.4; color: var(--ink); background: var(--ground); }
 .examples button:hover { color: var(--on-ink); background: var(--ink); }
 .examples button:focus-visible { outline-offset: -5px; }
+
+@media (width > 47rem) {
+  .work #draft {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto 1fr;
+    margin-bottom: clamp(2rem, 3.3vw, 3rem);
+  }
+  #draft .demo { grid-column: 2; grid-row: 1 / 3; margin-top: 0; align-content: center; }
+  #draft:has(.demo[hidden]) > a { grid-row: 1 / 3; }
+}
+
+#draft .examples { margin-block: 1rem; }
+#draft button { padding-inline: .6em; min-height: 2.75rem; }
+#draft button[aria-pressed="true"] { background: var(--accent); color: var(--ground); }
+#draft table { width: 100%; border-collapse: collapse; font-size: .95rem; text-align: left; }
+#draft th, #draft td { padding: .35rem 0; }
+#draft thead { color: var(--ink); }
+#draft th:first-child { width: 34%; padding-right: .5rem; }
+#draft tbody th { font-weight: 500; }
+#draft td span { display: flex; align-items: center; gap: .75rem; font-family: monospace; }
+#draft td span::before {
+  content: '';
+  flex: 1;
+  height: .8rem;
+  background: linear-gradient(to right, var(--accent) var(--odds), var(--ground) var(--odds));
+}
+#draft [role="status"] { min-height: 3.2em; color: var(--ink); font-weight: 600; }
 
 .demo summary { display: flex; gap: .6rem; padding-block: .65rem; color: var(--ink); font-weight: 600; line-height: 1.4; cursor: pointer; list-style: none; }
 .demo summary::-webkit-details-marker { display: none; }

@@ -172,6 +172,37 @@
         Projects
       </h2>
       <div class="work">
+        <article id="draft">
+          <a href="https://github.com/amsuffering/league-draft-analysis" aria-label="League draft analysis on GitHub">
+            <img class="day-only" src="assets/images/draft.webp" width="396" height="180" loading="lazy" alt="">
+            <img class="night-only" src="assets/images/draft-night.webp" width="396" height="180" loading="lazy" alt="">
+            <h3>League draft analysis <svg aria-hidden="true"><use href="#external"/></svg></h3>
+          </a>
+          <div>
+            <p>I wanted a chess engine for the picks and bans in League of Legends. I chose what to test and judged the suggestions. AI agents wrote nearly all the code and ran the experiments.</p>
+            <p>The players mattered more than their picks. In one test, the model predicted 67.0% of pro game winners using player ratings. Adding the draft nudged that to 67.9%.</p>
+          </div>
+          <div class="demo" hidden>
+            <p id="draft-prompt">Make your last pick</p>
+            <p>The other team picks after you. Can you stay above 50% against either reply?</p>
+            <div class="examples" role="group" aria-labelledby="draft-prompt">
+              <button type="button" data-odds="61 43">Tristana</button>
+              <button type="button" data-odds="52 54">Ezreal</button>
+              <button type="button" data-odds="47 58">Kalista</button>
+            </div>
+            <table>
+              <thead>
+                <tr><th scope="col">Their reply</th><th scope="col">Your win chance</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Leona</th><td><span></span></td></tr>
+                <tr><th scope="row">Braum</th><td><span></span></td></tr>
+              </tbody>
+            </table>
+            <p role="status"></p>
+            <p class="note">These odds are made up. Minimax compares each champion’s worst matchup and picks the best of those.</p>
+          </div>
+        </article>
         <article>
           <a href="https://github.com/amsuffering/compiler" aria-label="Lox parser on GitHub">
             <img class="day-only" src="assets/images/parser.webp" width="396" height="180" loading="lazy" alt="">

@@ -187,3 +187,25 @@ lox.querySelectorAll('.examples button').forEach(button => button.addEventListen
 }));
 showTree();
 lox.hidden = false;
+
+const draft = document.querySelector('#draft .demo');
+const picks = draft.querySelectorAll('button');
+const replies = draft.querySelectorAll('tbody tr');
+
+function showReplies(pick) {
+  const odds = pick.dataset.odds.split(' ').map(Number);
+  const worst = Math.min(...odds);
+  const counter = replies[odds.indexOf(worst)].cells[0].textContent;
+  picks.forEach(button => button.setAttribute('aria-pressed', button === pick));
+  replies.forEach((row, i) => {
+    row.cells[1].style.setProperty('--odds', odds[i] + '%');
+    row.querySelector('span').textContent = odds[i] + '%';
+  });
+  draft.querySelector('[role="status"]').textContent = worst > 50
+    ? `Yes! Even against ${counter}, your team still has a ${worst}% chance to win.`
+    : `They can pick ${counter} and cut your chances to ${worst}%.`;
+}
+
+picks.forEach(pick => pick.addEventListener('click', () => showReplies(pick)));
+showReplies(picks[0]);
+draft.hidden = false;
